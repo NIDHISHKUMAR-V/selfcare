@@ -128,3 +128,12 @@ Route::get('/db-check', function () {
         ], 500);
     }
 });
+
+Route::get('/php-check', function () {
+    return response()->json([
+        'php_version' => PHP_VERSION,
+        'pdo_loaded' => extension_loaded('pdo'),
+        'pdo_mysql_loaded' => extension_loaded('pdo_mysql'),
+        'drivers' => PDO::getAvailableDrivers(),
+    ]);
+});
