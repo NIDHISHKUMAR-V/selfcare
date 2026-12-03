@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Reports & Analytics - My Self-Care')
+@section('title', 'Reports & Analytics - Wellnest')
 @section('page-title', 'Life Analytics & Reports')
 @section('page-subtitle', 'Holistic insights across your health, finances, routines, and personal development')
 
@@ -96,7 +96,7 @@
             'water' => array_column($timeline, 'water'),
         ]);
     @endphp
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+    <div class="responsive-grid-1-1">
         <!-- Calorie vs Exercise Burn Chart -->
         <div class="card">
             <div class="section-title" style="margin-bottom:0.25rem;">Daily Energy Balance</div>

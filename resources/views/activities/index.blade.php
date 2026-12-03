@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daily Activities - My Self-Care')
+@section('title', 'Daily Activities - Wellnest')
 @section('page-title', 'Daily Activities')
 @section('page-subtitle', 'Manage your daily tasks and routines')
 

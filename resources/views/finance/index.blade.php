@@ -112,16 +112,16 @@
         </div>
 
         {{-- Filters (Month, Search, Categories) --}}
-        <form method="GET" action="{{ route('finance.index') }}" style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <form method="GET" action="{{ route('finance.index') }}" class="filter-controls-group">
             <input type="hidden" name="type" value="{{ $currentType }}">
 
             {{-- Month Picker --}}
             <input type="month" name="month" value="{{ $currentMonth }}" class="form-control"
-                   style="padding:0.35rem 0.65rem;font-size:0.8rem;width:145px;border-radius:8px;" onchange="this.form.submit()">
+                   style="padding:0.35rem 0.65rem;font-size:0.8rem;border-radius:8px;" onchange="this.form.submit()">
 
             {{-- Search --}}
             <input type="text" name="search" value="{{ $search }}" placeholder="Search title or notes..." class="form-control"
-                   style="padding:0.35rem 0.65rem;font-size:0.8rem;width:170px;border-radius:8px;">
+                   style="padding:0.35rem 0.65rem;font-size:0.8rem;border-radius:8px;">
 
             <button type="submit" class="btn btn-outline btn-sm">Filter</button>
             @if(request()->hasAny(['search', 'category_id']) || $currentType !== 'all')
@@ -132,7 +132,7 @@
         </form>
 
         {{-- Action Buttons --}}
-        <div style="display:flex;align-items:center;gap:0.5rem;">
+        <div class="filter-controls-group">
             <a href="{{ route('finance.export-csv', ['month' => $currentMonth]) }}" class="btn btn-outline btn-sm" title="Export CSV">
                 <i data-lucide="download" style="width:13px;height:13px;"></i> CSV
             </a>

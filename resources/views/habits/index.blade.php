@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Habit Tracker - My Self-Care')
+@section('title', 'Habit Tracker - Wellnest')
 @section('page-title', 'Habit Tracker')
 @section('page-subtitle', 'Build positive daily rituals and maintain consistency')
 
@@ -57,7 +57,7 @@
     </div>
 
     <!-- Main Content: Daily Checklist + Monthly Calendar -->
-    <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start;">
+    <div class="responsive-grid-2-1" style="align-items:start;">
         <!-- Daily Checklist -->
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">

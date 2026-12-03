@@ -35,7 +35,7 @@ class RegisterController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard')->with('success', 'Welcome to My Self-Care! Your account has been created.');
+        return redirect()->route('dashboard')->with('success', 'Welcome to Wellnest! Your account has been created.');
     }
 
     /**

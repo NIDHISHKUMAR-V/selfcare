@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'My Self-Care') }} – @yield('title', 'Auth')</title>
+    <title>{{ config('app.name', 'Wellnest') }} – @yield('title', 'Auth')</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
     <div class="auth-left">
         <div class="auth-left-content">
             <div class="logo-icon">✦</div>
-            <h1>My Self-Care</h1>
+            <h1>Wellnest</h1>
             <p>Your personal life management companion. Track food, finances, habits, and more — all in one beautiful place.</p>
 
             <div class="features-list">

@@ -1,5 +1,5 @@
 /**
- * My Self-Care – Core Application JavaScript
+ * Wellnest – Core Application JavaScript
  * All interactive functionality, modal controllers, and Chart.js initializers.
  */
 
@@ -100,7 +100,7 @@ window.SelfCare = {
     previewImage(input, previewElementId) {
         if (input.files && input.files[0]) {
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 const preview = document.getElementById(previewElementId);
                 if (preview) {
                     preview.src = e.target.result;
@@ -563,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /**
  * Transaction type toggle
  */
-window.switchTransactionType = function(type) {
+window.switchTransactionType = function (type) {
     const badgeExp = document.getElementById('badge_expense');
     const badgeInc = document.getElementById('badge_income');
     const groupExp = document.getElementById('expenseCategoryGroup');
@@ -582,7 +582,7 @@ window.switchTransactionType = function(type) {
     }
 };
 
-window.updateMealSelection = function(radio) {
+window.updateMealSelection = function (radio) {
     if (!radio) return;
     document.querySelectorAll('.meal-type-badge, .meal-card-selector').forEach(b => b.classList.remove('selected'));
     const parent = radio.closest('label');
@@ -595,7 +595,7 @@ window.updateMealSelection = function(radio) {
 /**
  * Budget & Savings Modal Controllers
  */
-window.openBudgetModal = function(catId, catName, currentLimit, threshold) {
+window.openBudgetModal = function (catId, catName, currentLimit, threshold) {
     const catInput = document.getElementById('modal_category_id');
     const amtInput = document.getElementById('modal_amount_limit');
     const thrInput = document.getElementById('modal_alert_threshold');
@@ -609,7 +609,7 @@ window.openBudgetModal = function(catId, catName, currentLimit, threshold) {
     window.SelfCare.openModal('budgetModal');
 };
 
-window.openAddFundsModal = function(goalId, goalName) {
+window.openAddFundsModal = function (goalId, goalName) {
     const title = document.getElementById('addFundsTitle');
     const form = document.getElementById('addFundsForm');
     const dep = document.getElementById('deposit_amount');
@@ -621,7 +621,7 @@ window.openAddFundsModal = function(goalId, goalName) {
     window.SelfCare.openModal('addFundsModal');
 };
 
-window.openEditGoalModal = function(goalId, name, target, current, targetDate, notes, status) {
+window.openEditGoalModal = function (goalId, name, target, current, targetDate, notes, status) {
     const form = document.getElementById('editGoalForm');
     if (form) form.action = `/finance/savings/${goalId}`;
 
@@ -645,7 +645,7 @@ window.openEditGoalModal = function(goalId, name, target, current, targetDate, n
 /**
  * Profile avatar preview
  */
-window.previewAvatar = function(input) {
+window.previewAvatar = function (input) {
     if (input.files && input.files[0]) {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -656,7 +656,7 @@ window.previewAvatar = function(input) {
     }
 };
 
-window.SelfCare.initWaterHistoryChart = function(canvasId, historyData, goal) {
+window.SelfCare.initWaterHistoryChart = function (canvasId, historyData, goal) {
     const ctx = document.getElementById(canvasId);
     if (!ctx || typeof Chart === 'undefined') return;
 

@@ -85,7 +85,7 @@
     ]);
     $foodMacroJson = json_encode($report['macro_breakdown']);
 @endphp
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.25rem;margin-bottom:1.5rem;">
+<div class="responsive-grid-2-1">
 
     {{-- Daily Calorie Trend Bar Chart --}}
     <div class="card">

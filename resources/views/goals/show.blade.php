@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $goal->title . ' - My Self-Care')
+@section('title', $goal->title . ' - Wellnest')
 @section('page-title', 'Goal Details')
 @section('page-subtitle', 'Milestones and progress tracker')
 
@@ -58,7 +58,7 @@
 
     <!-- Milestones Section -->
     <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
             <div>
                 <div class="section-title">Milestones & Action Steps</div>
                 <div style="font-size:0.75rem;color:var(--text-muted);">Completing milestones automatically advances your goal progress.</div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sleep Tracker - My Self-Care')
+@section('title', 'Sleep Tracker - Wellnest')
 @section('page-title', 'Sleep & Rest Recovery')
 @section('page-subtitle', 'Monitor restful sleep and daily mental restoration')
 

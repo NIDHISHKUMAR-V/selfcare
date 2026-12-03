@@ -42,7 +42,7 @@
 </div>
 
 {{-- Top Row: Main Progress Ring & Quick Add Buttons --}}
-<div style="display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+<div class="responsive-grid-1-5-1">
 
     {{-- Main Water Display Card --}}
     <div class="card" style="background:linear-gradient(135deg,#EFF6FF 0%,#E8F5ED 100%);border:none;display:flex;flex-direction:column;justify-content:center;padding:1.75rem;">
@@ -179,7 +179,7 @@
 </div>
 
 {{-- Middle Row: 7-Day History Chart + Today's Logs --}}
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;">
+<div class="responsive-grid-2-1" style="margin-bottom:0;">
 
     {{-- 7-Day History Chart --}}
     <div class="card">

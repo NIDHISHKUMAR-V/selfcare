@@ -112,3 +112,19 @@ Route::middleware('auth')->group(function (): void {
         Route::put('/change-password', [ProfileController::class, 'changePassword'])->name('change-password');
     });
 });
+
+Route::get('/db-check', function () {
+    try {
+        DB::connection()->getPdo();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Database connected successfully'
+        ]);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'status' => 'error',
+            'message' => $e->getMessage()
+        ], 500);
+    }
+});

@@ -102,19 +102,31 @@
 </div>
 
 {{-- Middle Row: Chart + Recent Transactions --}}
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+<div class="responsive-grid-2-1">
 
     {{-- Weekly Calorie Chart --}}
-    <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+    <div class="card weekly-calories-card">
+        <div class="weekly-calories-header">
             <div>
                 <div class="section-title">Weekly Calories</div>
                 <div class="section-subtitle">Your calorie intake over the last 7 days</div>
             </div>
             <span class="badge badge-purple">Last 7 Days</span>
         </div>
-        @php $dashboardCalChartData = json_encode(['labels' => $weeklyCalories->pluck('date')->toArray(), 'data' => $weeklyCalories->pluck('calories')->toArray()]); @endphp
-        <canvas id="weeklyCaloriesChart" data-chart="weekly-calories" data-chart-data="{!! htmlspecialchars($dashboardCalChartData, ENT_QUOTES) !!}" style="max-height:220px;"></canvas>
+
+        @php
+            $dashboardCalChartData = json_encode([
+                'labels' => $weeklyCalories->pluck('date')->toArray(),
+                'data' => $weeklyCalories->pluck('calories')->toArray()
+            ]);
+        @endphp
+
+        <div class="chart-container">
+            <canvas id="weeklyCaloriesChart"
+                data-chart="weekly-calories"
+                data-chart-data="{{ htmlspecialchars($dashboardCalChartData, ENT_QUOTES) }}">
+            </canvas>
+        </div>
     </div>
 
     {{-- Sleep Card --}}
@@ -146,7 +158,7 @@
 </div>
 
 {{-- Bottom Row: Transactions + Quick Actions --}}
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;">
+<div class="responsive-grid-2-1" style="margin-bottom:0;">
 
     {{-- Recent Transactions --}}
     <div class="card">

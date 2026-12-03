@@ -122,6 +122,8 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
     margin-left: var(--sidebar-w);
     min-height: 100vh;
     display: flex; flex-direction: column;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 .topbar {
     background: var(--card);
@@ -130,7 +132,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
     display: flex; align-items: center; justify-content: space-between;
     position: sticky; top: 0; z-index: 40;
 }
-.page-content { padding: 1.75rem; flex: 1; }
+.page-content { padding: 1.75rem; flex: 1; max-width: 100%; overflow-x: hidden; }
 
 /* ---- Cards ---- */
 .card {
@@ -683,5 +685,188 @@ textarea.form-control {
         width: 100%;
         padding: 2rem 1.5rem;
         box-shadow: none;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE UTILITIES & MOBILE ENHANCEMENTS
+   ============================================================ */
+
+/* Global horizontal overflow prevention */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Responsive Grid 2fr 1fr -> 1fr on <=900px */
+.responsive-grid-2-1 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive Grid 1.5fr 1fr -> 1fr on <=900px */
+.responsive-grid-1-5-1 {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive Grid 1fr 1fr -> 1fr on <=900px */
+.responsive-grid-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Profile layout grid 280px 1fr -> 1fr on <=768px */
+.profile-layout-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* Meal Type Selection 4-columns -> 2x2 grid on mobile */
+.meal-type-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+/* Responsive flex toolbar for filters & actions */
+.toolbar-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.filter-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Responsive breakpoint <= 900px for multi-column grids */
+@media (max-width: 900px) {
+    .responsive-grid-2-1,
+    .responsive-grid-1-5-1,
+    .responsive-grid-1-1 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* Responsive breakpoint <= 768px */
+@media (max-width: 768px) {
+    .profile-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* Responsive breakpoint <= 640px (Mobile screens) */
+@media (max-width: 640px) {
+    .meal-type-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .topbar-date {
+        display: none !important;
+    }
+
+    .toolbar-flex {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar-flex > div,
+    .toolbar-flex > form {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .filter-controls-group {
+        width: 100%;
+    }
+
+    .filter-controls-group .form-control {
+        flex: 1 1 auto;
+        min-width: 120px;
+        width: auto !important;
+    }
+
+    /* Modal adjustments for small screens */
+    .modal-overlay {
+        padding: 0.5rem;
+    }
+
+    .modal-card {
+        max-height: 94vh;
+        border-radius: 16px;
+    }
+
+    .modal-header {
+        padding: 1rem;
+    }
+
+    .modal-body {
+        padding: 1rem;
+    }
+
+    .modal-footer {
+        padding: 0.75rem 1rem;
+        flex-wrap: wrap;
+    }
+
+    .modal-footer .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    /* Hero / large numbers clamp */
+    .stat-value {
+        font-size: clamp(1.4rem, 6vw, 1.8rem);
+    }
+}
+
+.weekly-calories-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.weekly-calories-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 220px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 360px) {
+    .weekly-calories-header {
+        flex-direction: column;
     }
 }

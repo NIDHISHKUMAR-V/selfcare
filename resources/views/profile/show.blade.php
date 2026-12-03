@@ -5,7 +5,7 @@
 @section('page-subtitle', 'View and manage your personal information')
 
 @section('content')
-<div style="display:grid;grid-template-columns:280px 1fr;gap:1.5rem;align-items:start;">
+<div class="profile-layout-grid">
 
     {{-- Profile Card --}}
     <div class="card" style="text-align:center;">
@@ -36,7 +36,7 @@
     <div style="display:flex;flex-direction:column;gap:1rem;">
         <div class="card">
             <div class="section-title" style="margin-bottom:1rem;">Health Goals</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="responsive-grid-1-1" style="margin-bottom:0;">
                 <div class="stat-card lavender" style="text-align:center;">
                     <div style="font-size:1.5rem;font-weight:700;color:var(--primary);">{{ number_format($user->daily_calorie_goal) }}</div>
                     <div style="font-size:0.75rem;color:var(--text-muted);">Daily Calorie Goal</div>

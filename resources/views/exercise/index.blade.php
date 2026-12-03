@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Exercise Tracker - My Self-Care')
+@section('title', 'Exercise Tracker - Wellnest')
 @section('page-title', 'Exercise & Movement')
 @section('page-subtitle', 'Log your workouts and monitor physical vitality')
 
@@ -60,7 +60,7 @@
     @php
         $exerciseChartData = json_encode(['labels' => array_column($stats['trend'], 'day'), 'data' => array_column($stats['trend'], 'duration')]);
     @endphp
-    <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start;">
+    <div class="responsive-grid-2-1" style="align-items:start;">
         <div class="card">
             <div class="section-title" style="margin-bottom:0.25rem;">7-Day Workout Trend</div>
             <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:1rem;">Daily active exercise minutes</div>

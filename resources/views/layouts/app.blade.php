@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'My Self-Care') }} – @yield('title', 'Dashboard')</title>
+    <title>{{ config('app.name', 'Wellnest') }} – @yield('title', 'Dashboard')</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
     <div class="sidebar-brand">
         <div class="logo-icon">✦</div>
         <div class="brand-text">
-            <h2>My Self-Care</h2>
+            <h2>Wellnest</h2>
             <p>Life Management App</p>
         </div>
     </div>
@@ -131,7 +131,7 @@
         </div>
 
         <div style="display:flex;align-items:center;gap:0.75rem;">
-            <span style="font-size:0.78rem;color:var(--text-muted);">{{ now()->format('l, d M Y') }}</span>
+            <span class="topbar-date" style="font-size:0.78rem;color:var(--text-muted);">{{ now()->format('l, d M Y') }}</span>
             <a href="{{ route('profile.edit') }}" style="text-decoration:none;">
                 <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}"
                      style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--primary-light);">

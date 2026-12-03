@@ -14,7 +14,7 @@
             <div style="font-size:0.75rem;color:var(--text-muted);">Report for {{ $summary['month_label'] }}</div>
         </div>
 
-        <div style="display:flex;align-items:center;gap:0.6rem;">
+        <div class="filter-controls-group">
             <form method="GET" action="{{ route('finance.reports') }}">
                 <input type="month" name="month" value="{{ $currentMonth }}" class="form-control"
                        style="padding:0.35rem 0.65rem;font-size:0.8rem;width:150px;border-radius:8px;" onchange="this.form.submit()">
@@ -85,7 +85,7 @@
 @endphp
 
 {{-- Charts Row 1: 6-Month Income vs Expenses & Category Doughnut --}}
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+<div class="responsive-grid-2-1">
 
     {{-- Multi-month Bar Chart --}}
     <div class="card">

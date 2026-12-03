@@ -5,7 +5,7 @@
 @section('page-subtitle', 'Update your personal information and settings')
 
 @section('content')
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+<div class="responsive-grid-1-1">
 
     {{-- Personal Information --}}
     <div class="card">

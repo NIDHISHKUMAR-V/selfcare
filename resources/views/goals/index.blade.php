@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Goals & Growth - My Self-Care')
+@section('title', 'Goals & Growth - Wellnest')
 @section('page-title', 'Goals & Aspirations')
 @section('page-subtitle', 'Set intentional milestones for health, career, and personal growth')
 
@@ -55,11 +55,11 @@
 
     <!-- Goals Grid -->
     <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
             <div class="section-title">
                 {{ $selectedCategory === 'All' ? 'All Active Goals' : $selectedCategory . ' Goals' }}
             </div>
-            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;flex-wrap:wrap;">
                 <span style="color:var(--text-muted);">Filter Type:</span>
                 <a href="{{ route('goals.index', ['category' => $selectedCategory, 'type' => 'All']) }}" style="color:{{ $selectedType === 'All' ? 'var(--primary)' : 'var(--text-muted)' }};font-weight:600;text-decoration:none;">All</a>
                 <span>•</span>
@@ -70,7 +70,7 @@
         </div>
 
         @if($data['goals']->isNotEmpty())
-            <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:1.25rem;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr));gap:1.25rem;">
                 @foreach($data['goals'] as $goal)
                     @php
                         $milestonesCount = $goal->milestones->count();

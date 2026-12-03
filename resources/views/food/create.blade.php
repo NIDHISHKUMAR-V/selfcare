@@ -36,7 +36,7 @@
             {{-- Meal Type Selection --}}
             <div class="form-group" style="margin-bottom:1.5rem;">
                 <label class="form-label required">Meal Category</label>
-                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;">
+                <div class="meal-type-grid">
                     @php
                         $mealTypes = [
                             'breakfast' => ['label' => 'Breakfast', 'icon' => 'sun'],
